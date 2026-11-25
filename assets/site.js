@@ -65,8 +65,8 @@ window.SITE_DATA = {
       title: "Crypthon",
       blurb: "A simple GUI based security tool that uploads the files it encrypts to a cloud platform of your choice automatically. No login no payment, just works.",
       tags: ["Python", "Hybrid Encryption", "Cloud API"],
-      thumb: "https://picsum.photos/id/48/600/375",
-      thumbAlt: "Crypthon project screenshot"
+      thumb: "./images/project-thumb/crypthon.png",
+      thumbAlt: "Crypthon project logo"
     }
   ],
 

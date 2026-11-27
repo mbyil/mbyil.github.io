@@ -49,8 +49,8 @@ window.SITE_DATA = {
       title: "Q-Read",
       blurb: "Custom PCB-based readout system for CQD detectors; integrating signal conditioning, data acquisition, noise filtering, embedded processing, and BLE data transmission to a computer.",
       tags: ["KiCAD", "ESP32", "BLE", "Python", "Signal Conditioning", "LTspice"],
-      thumb: "https://picsum.photos/id/180/600/375",
-      thumbAlt: "Q-Read project screenshot"
+      thumb: "images/project-thumb/q-read.png",
+      thumbAlt: "Screenshot of a PCB layer of the project"
     },
     {
       slug: "ledgerline",

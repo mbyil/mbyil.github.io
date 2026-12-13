@@ -72,36 +72,19 @@ window.SITE_DATA = {
 
   // Newest first — the homepage shows the first 4.
   articles: [
-    { slug: "every-great-photo-starts-with-learning-how-to-see",
-      title: "Every great photo starts with learning how to see",
-      excerpt: "The first time you pick up a camera, every setting can feel confusing but that confusion is the beginning of learning to see the world differently.",
-      dateLabel: "AUG 2026",
-      readTime: "3 MIN",
-      category: "PHOTOGRAPHY",
-      thumb: "https://picsum.photos/id/36/4179/2790",
-      thumbAlt: "A camera's parts laying on a table'"
 
-    },
-    {
-      slug: "the-boring-parts-of-shipping-a-side-project",
-      title: "The boring parts of shipping a side project",
-      excerpt: "Deployment, monitoring, and the unglamorous 20% of work that decides whether a weekend project survives contact with real users.",
-      dateLabel: "JAN 2026",
-      readTime: "8 MIN",
-      category: "ENGINEERING",
-      thumb: "https://picsum.photos/id/110/480/320",
-      thumbAlt: "Server room cables, close up"
-    },
-    {
-      slug: "what-shooting-film-taught-me-about-writing-code",
-      title: "What shooting film taught me about writing code",
-      excerpt: "Thirty-six exposures a roll forces a kind of discipline that's easy to skip when storage is free. Some of it carried over.",
-      dateLabel: "NOV 2025",
-      readTime: "5 MIN",
-      category: "PHOTOGRAPHY",
-      thumb: "https://picsum.photos/id/1039/480/320",
-      thumbAlt: "Quiet forest path in soft light"
-    }
+
+    //{ slug: "every-great-photo-starts-with-learning-how-to-see",
+      //title: "Every great photo starts with learning how to see",
+      //excerpt: "The first time you pick up a camera, every setting can feel confusing but that confusion is the beginning of learning to see the world differently.",
+      //dateLabel: "AUG 2026",
+      //readTime: "3 MIN",
+      //category: "PHOTOGRAPHY",
+      //thumb: "https://picsum.photos/id/36/4179/2790",
+      //thumbAlt: "A camera's parts laying on a table'"
+
+    //},
+    
   ],
 
   // The first 9 with preview:true show on the homepage. Full set shows on photography/index.html.
@@ -273,15 +256,35 @@ window.SITE_DATA = {
     );
   }
 
+
   window.renderArticles = function (containerId, opts) {
-    opts = opts || {};
-    var basePath = opts.basePath || '';
-    var limit = opts.limit;
-    var container = document.getElementById(containerId);
-    if (!container || !window.SITE_DATA) return;
-    var items = window.SITE_DATA.articles.slice(0, limit || window.SITE_DATA.articles.length);
-    container.innerHTML = items.map(function (a, i) { return articleRowHTML(a, i, basePath); }).join('');
-  };
+  opts = opts || {};
+  var basePath = opts.basePath || '';
+  var limit = opts.limit;
+  var container = document.getElementById(containerId);
+  if (!container || !window.SITE_DATA) return;
+  var all = window.SITE_DATA.articles || [];
+  var section = container.closest('section') || container.parentElement;
+  var cta = section ? section.querySelector('.section-cta') : null;
+
+  if (!all.length) {
+    container.innerHTML =
+      '<div class="empty-state">' +
+        '<span class="empty-frame mono">000</span>' +
+        '<div>' +
+          '<p class="empty-title">Currently in the darkroom</p>' +
+          '<p class="empty-text">The first articles are still developing. Check back soon.</p>' +
+        '</div>' +
+      '</div>';
+    if (cta) cta.style.display = 'none';
+    return;
+  }
+
+  if (cta) cta.style.display = '';
+  var items = all.slice(0, limit || all.length);
+  container.innerHTML = items.map(function (a, i) { return articleRowHTML(a, i, basePath); }).join('');
+};
+
 
   function frameHTML(p, i, big) {
     var frameNum = pad3(i + 1);

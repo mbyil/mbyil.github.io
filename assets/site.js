@@ -67,7 +67,16 @@ window.SITE_DATA = {
       tags: ["Python", "Hybrid Encryption", "Cloud API"],
       thumb: "./images/project-thumb/crypthon.png",
       thumbAlt: "Crypthon project logo"
+    },
+    {
+      slug: "scientific-anomaly-detection",
+      title: "Scientific Anomaly Detection",
+      blurb: "Error detection tool that shows the false data with red shade on a graph, for a 6-channel input data stream",
+      tags: ["MATLAB", "Scientific Analysis", "Error Detection"],
+      thumb: "./images/project-thumb/scientific-anomaly-detection.png",
+      thumbAlt: "MATLAB graph output"
     }
+
   ],
 
   // Newest first — the homepage shows the first 4.

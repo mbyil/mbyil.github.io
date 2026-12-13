@@ -1,0 +1,141 @@
+<!--
+  HOW TO USE THIS TEMPLATE
+  1. Save a copy of this file as projects/your-project-slug.html
+  2. Fill in every <!-- EDIT: --> spot below with your real content.
+  3. Add a matching entry to assets/site.js (in the "projects" array) with
+     the SAME slug as this filename — that's what makes it show up in the
+     homepage carousel and on projects/index.html. That's the only other
+     file you need to touch; the homepage and the "all projects" page both
+     read from site.js automatically.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- EDIT: page title -->
+<title>Scientific Anomaly Detection — Mehmet Burak</title>
+<meta name="description" content="Project one-line summary goes here.">
+<link rel="icon" href="../assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16x16.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://picsum.photos">
+<link rel="dns-prefetch" href="https://picsum.photos">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body id="top">
+
+<noscript>
+  <div id="no-js-notice">
+    <div class="no-js-box">
+      <p class="tag-label">Heads up</p>
+      <h2>JavaScript is turned off</h2>
+      <p class="msg">This site uses a bit of JavaScript — for the project carousel, the photo lightbox, and loading in the article and project previews. With it disabled those pieces won't work and a few sections may look empty.</p>
+      <a href="#no-js-notice" class="btn btn-primary">Understood</a>
+    </div>
+  </div>
+</noscript>
+
+
+<header class="site">
+  <div class="wrap navbar">
+    <a href="../index.html#top" class="logo">mehmet<span>.</span>burak</a>
+    <nav class="links" id="navLinks">
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#writing">Writing</a>
+      <a href="../index.html#photography">Photography</a>
+      <a href="../index.html#contact" class="nav-cta">Get in touch</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Toggle navigation" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <header class="detail-header">
+    <div class="wrap-narrow">
+      <a href="../index.html#work" class="back-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg>
+        <span class="label">All projects</span>
+      </a>
+      <p class="eyebrow">Project</p>
+      <!-- EDIT: project name -->
+      <h1>Scientific Anomaly Detection</h1>
+      <!-- EDIT: one- or two-sentence summary -->
+      <p class="dek">Error detection tool that shows the false data with red shade on a graph, for a 6-channel input data stream.</p>
+    </div>
+  </header>
+
+  <!-- EDIT: role / stack / year / links — delete a cell if it doesn't apply -->
+  <div class="wrap">
+    <div class="spec-bar">
+      <div><strong>Role</strong><span>Scientific Analysis &amp; Error Correction</span></div>
+      <div><strong>Stack</strong><span>MATLAB</span></div>
+      <div><strong>Year</strong><span>2026</span></div>
+      <div><strong>Links</strong><span><a href="#"></a></span></div>
+    </div>
+  </div>
+
+  <!-- EDIT: cover image. Using a local file? Put it in /images at the site root, then
+       reference it here as ../images/your-file.jpg — this page lives one folder down
+       from the root (same pattern as the ../assets/styles.css link up in <head>). -->
+  <figure class="wrap-narrow cover">
+    <img src="../images/project-thumb/scientific-anomaly-detection.png" alt="MATLAB graph output">
+  </figure>
+
+  <article class="wrap-narrow prose">
+    <!-- EDIT: case-study body — paste your write-up here.
+         A typical shape: Overview, Problem, Approach, Result — but use whatever structure fits.
+         Same tags as the article template: <p> <h2> <h3> <blockquote> <ul> <figure><figcaption> <pre><code> <hr>
+
+         VIDEO — two options, see the example further down (e.g. a demo walkthrough under "The approach"):
+         - Embedded (YouTube/Vimeo): wrap an <iframe> in <div class="video-embed">
+         - Self-hosted file: a plain <video controls> tag
+    -->
+    <h2>Overview</h2>
+    <p>This project detects anomalies in spacecraft telemetry without ever showing the model a fault. It learns what normal behavior looks like from clean data and flags anything that doesn't fit. Everything runs from a single MATLAB file (R2016b or newer) that generates synthetic data, builds features, trains two detectors, and evaluates them.</p>
+
+    <h2>The problem</h2>
+    <p>Spacecraft report dozens of sensor readings continuously, and the faults that matter are rare, varied, and often unseen before they happen. Labeled examples of every failure mode usually don't exist, so a classifier trained on known faults will miss new ones.</p>
+    <p>Faults also come in different shapes. A voltage can drift slowly, a sensor can freeze, a value can spike, or a channel can stop tracking another channel it normally follows. Simple per-channel limit checks catch the first kinds but miss the last, because every individual reading still looks reasonable.</p>
+
+    <h2>The approach</h2>
+    <p>Data: Six coupled channels (battery voltage, solar current, panel and bus temperature, reaction wheel speed, gyro rate) are simulated over a 96-sample orbit, with thermal lag so the channels relate to each other the way real ones do. Fifteen faults of five types (spike, drift, stuck sensor, correlation break, level shift) are injected only into the final 40% of the timeline.</p>
+    <p>Features: A sliding window of one orbit (stride 8) is summarized into 45 numbers: mean, standard deviation, slope, mean absolute change, and range for each channel, plus the 15 pairwise correlations. The correlations are what let the detector notice broken relationships between channels.</p>
+
+    <!-- EDIT: optional demo video — delete whichever option (or both) you don't need -->
+
+    <h2>The result</h2>
+    <p>Thresholding and evaluation: A held-out set of clean windows sets the alarm threshold at its 99th percentile. Detection is judged by window-level precision, recall and F1, by event recall (was each fault caught at all?), by the number of false alarm episodes, and by threshold-free average precision.</p>
+  </article>
+</main>
+
+<!-- EDIT: prev/next — point to the projects before/after this one. Delete a side if there isn't one yet. -->
+<nav class="updown-nav">
+  <a href="crypthon.html" class="prev">
+    <span class="lbl">← Previous</span>
+    <span class="ttl">Crypthon</span>
+  </a>
+  <a href="../index.html#work" class="next">
+    <span class="lbl">All Projects →</span>
+    <span class="ttl">Back to the list</span>
+  </a>
+</nav>
+
+<footer class="site-footer wrap">
+  <p>&copy; <span id="year"></span> Built by Mehmet Burak, not a template.</p>
+  <a href="#top" class="back-to-top" aria-label="Back to top">
+  <span class="label">Back to top</span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 15l6-6 6 6"/></svg>
+</a>
+</footer>
+
+<script src="../assets/main.js"></script>
+</body>
+</html>

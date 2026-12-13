@@ -1,0 +1,142 @@
+<!--
+  HOW TO USE THIS TEMPLATE
+  1. Save a copy of this file as projects/your-project-slug.html
+  2. Fill in every <!-- EDIT: --> spot below with your real content.
+  3. Add a matching entry to assets/site.js (in the "projects" array) with
+     the SAME slug as this filename — that's what makes it show up in the
+     homepage carousel and on projects/index.html. That's the only other
+     file you need to touch; the homepage and the "all projects" page both
+     read from site.js automatically.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- EDIT: page title -->
+<title>Doppler Shift Analyzer — Mehmet Burak</title>
+<meta name="description" content="Project one-line summary goes here.">
+<link rel="icon" href="../assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16x16.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://picsum.photos">
+<link rel="dns-prefetch" href="https://picsum.photos">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body id="top">
+
+<noscript>
+  <div id="no-js-notice">
+    <div class="no-js-box">
+      <p class="tag-label">Heads up</p>
+      <h2>JavaScript is turned off</h2>
+      <p class="msg">This site uses a bit of JavaScript — for the project carousel, the photo lightbox, and loading in the article and project previews. With it disabled those pieces won't work and a few sections may look empty.</p>
+      <a href="#no-js-notice" class="btn btn-primary">Understood</a>
+    </div>
+  </div>
+</noscript>
+
+
+<header class="site">
+  <div class="wrap navbar">
+    <a href="../index.html#top" class="logo">mehmet<span>.</span>burak</a>
+    <nav class="links" id="navLinks">
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#writing">Writing</a>
+      <a href="../index.html#photography">Photography</a>
+      <a href="../index.html#contact" class="nav-cta">Get in touch</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Toggle navigation" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <header class="detail-header">
+    <div class="wrap-narrow">
+      <a href="../index.html#work" class="back-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg>
+        <span class="label">All projects</span>
+      </a>
+      <p class="eyebrow">Project</p>
+      <!-- EDIT: project name -->
+      <h1>Doppler Shift Analyzer</h1>
+      <!-- EDIT: one- or two-sentence summary -->
+      <p class="dek">Analysis tool used to check whether a star is blue-shifted or red-shifted using the frequency shift of the hydrogen alpha line. Then calculates their radial velocity in respect to earth.</p>
+    </div>
+  </header>
+
+  <!-- EDIT: role / stack / year / links — delete a cell if it doesn't apply -->
+  <div class="wrap">
+    <div class="spec-bar">
+      <div><strong>Role</strong><span>Astronomy &amp; Physics</span></div>
+      <div><strong>Stack</strong><span>MATLAB</span></div>
+      <div><strong>Year</strong><span>2026</span></div>
+      <div><strong>Links</strong><span><a href="#"></a></span></div>
+    </div>
+  </div>
+
+  <!-- EDIT: cover image. Using a local file? Put it in /images at the site root, then
+       reference it here as ../images/your-file.jpg — this page lives one folder down
+       from the root (same pattern as the ../assets/styles.css link up in <head>). -->
+  <figure class="wrap-narrow cover">
+    <img src="../images/project-thumb/doppler-shift-analyzer.png" alt="Results of 6 stars, 3 blue-shifting 3 red-shifting">
+  </figure>
+
+  <article class="wrap-narrow prose">
+    <!-- EDIT: case-study body — paste your write-up here.
+         A typical shape: Overview, Problem, Approach, Result — but use whatever structure fits.
+         Same tags as the article template: <p> <h2> <h3> <blockquote> <ul> <figure><figcaption> <pre><code> <hr>
+
+         VIDEO — two options, see the example further down (e.g. a demo walkthrough under "The approach"):
+         - Embedded (YouTube/Vimeo): wrap an <iframe> in <div class="video-embed">
+         - Self-hosted file: a plain <video controls> tag
+    -->
+    <h2>Overview</h2>
+    <p>This project uses MATLAB to analyze starlight and work out how stars are moving. It takes recorded spectra of several stars and turns them into measurements of speed and direction, using data import, array indexing, plotting, loops and conditional logic.</p>
+
+    <h2>The problem</h2>
+    <p>A star's motion toward or away from us can't be measured directly, but it shows up in its light. Absorption lines in the spectrum shift to longer wavelengths (redshift) if the star is receding and to shorter ones (blueshift) if it is approaching. The challenge is to turn raw intensity-versus-wavelength data into a velocity for each star.</p>
+
+    <h2>The approach</h2>
+    <p>1. Load and plot the spectrum: plot intensity against wavelength for a star.</p>
+    <p>2. Locate the absorption dip: find the minimum intensity, which marks the hydrogen-alpha line, and use its index to look up the matching wavelength. Mark the point on the plot.</p>
+    <p>3. Calculate the shift: compare the observed wavelength with the known rest wavelength of hydrogen-alpha (about 656.28 nm), then apply the Doppler relation, v ≈ c × (λ_observed − λ_rest) / λ_rest, to get velocity.</p>
+    <p>4. Scale up to multiple stars: loop over a set of spectra and use conditional logic to style each line by direction of motion, for example dashed for approaching stars and solid for receding ones.</p>
+
+    <!-- EDIT: optional demo video — delete whichever option (or both) you don't need -->
+
+    <h2>The result</h2>
+    <p>A velocity for each star and a combined plot of all the spectra that shows at a glance which stars are moving toward us and which are moving away. Add your own findings here, such as the specific speeds and which stars stood out.</p>
+  </article>
+</main>
+
+<!-- EDIT: prev/next — point to the projects before/after this one. Delete a side if there isn't one yet. -->
+<nav class="updown-nav">
+  <a href="scientific-anomaly-detection.html" class="prev">
+    <span class="lbl">← Previous</span>
+    <span class="ttl">Scientific Anomaly Detection</span>
+  </a>
+  <a href="../index.html#work" class="next">
+    <span class="lbl">All Projects →</span>
+    <span class="ttl">Back to the list</span>
+  </a>
+</nav>
+
+<footer class="site-footer wrap">
+  <p>&copy; <span id="year"></span> Built by Mehmet Burak, not a template.</p>
+  <a href="#top" class="back-to-top" aria-label="Back to top">
+  <span class="label">Back to top</span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 15l6-6 6 6"/></svg>
+</a>
+</footer>
+
+<script src="../assets/main.js"></script>
+</body>
+</html>

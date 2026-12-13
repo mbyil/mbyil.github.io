@@ -75,6 +75,14 @@ window.SITE_DATA = {
       tags: ["MATLAB", "Scientific Analysis", "Error Detection"],
       thumb: "./images/project-thumb/scientific-anomaly-detection.png",
       thumbAlt: "MATLAB graph output"
+    },
+    {
+      slug: "doppler-shift-analyzer",
+      title: "Doppler Shift Analyzer",
+      blurb: "Analysis tool used to check whether a star is blue-shifted or red-shifted. Then calculates their radial velocity in respect to earth.",
+      tags: ["MATLAB", "Scientific Analysis", "Physics"],
+      thumb: "./images/project-thumb/doppler-shift-analyzer.png",
+      thumbAlt: "Results of 6 stars, 3 blue-shifting 3 red-shifting"
     }
 
   ],

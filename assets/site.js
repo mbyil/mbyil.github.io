@@ -49,16 +49,16 @@ window.SITE_DATA = {
       title: "Q-Read",
       blurb: "Custom PCB-based readout system for CQD detectors; integrating signal conditioning, data acquisition, noise filtering, embedded processing, and BLE data transmission to a computer.",
       tags: ["KiCAD", "ESP32", "BLE", "Python", "Signal Conditioning", "LTspice"],
-      thumb: "images/project-thumb/q-read.png",
+      thumb: "./images/project-thumb/q-read.png",
       thumbAlt: "Screenshot of a PCB layer of the project"
     },
     {
-      slug: "ledgerline",
-      title: "Ledgerline",
+      slug: "slotted-waveguide-antenna",
+      title: "Slotted Waveguide Antenna",
       blurb: "A lightweight expense tracker with a CLI-first workflow, built because every app I tried wanted me to open a browser to log a coffee.",
-      tags: ["Python", "SQLite", "CLI"],
-      thumb: "https://picsum.photos/id/119/600/375",
-      thumbAlt: "Ledgerline project screenshot"
+      tags: ["CST Studio", "Electromagnetics"],
+      thumb: "./images/project-thumb/slotted-waveguide-antenna.png",
+      thumbAlt: "Antenna farfield analysis screenshot"
     },
     {
       slug: "crypthon",
